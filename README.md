@@ -1,14 +1,12 @@
 # 🛒 E-Store
 
-> A responsive e-commerce website built with HTML, CSS, JavaScript, and Bootstrap, featuring product browsing, authentication, cart management, and checkout pages.
+> A responsive e-commerce website built with **React**, **Tailwind CSS**, and **Vite**, featuring product browsing, authentication, cart management, and checkout pages.
 
 ## 📋 Overview
 
 **E-Store** is a responsive e-commerce web application created to simulate a modern online shopping experience.
 
-The project focuses on building a complete frontend shopping flow, from the landing page and user authentication to viewing products, managing a shopping cart, and reaching the checkout stage.
-
-The project was built to strengthen my understanding of frontend development, responsive design, UI structure, and client-side JavaScript.
+The project covers a complete frontend shopping flow, from the landing page and user authentication to viewing products, managing a shopping cart, and reaching the checkout stage.
 
 ---
 
@@ -16,42 +14,37 @@ The project was built to strengthen my understanding of frontend development, re
 
 * 🏠 **Landing Page**
 
-  * Modern e-commerce homepage
+  * Auto-playing hero carousel with 5 promotional slides
   * Product and promotional sections
+  * Brand carousels
+  * Categorized product tabs (Best Seller / New Arrival / Sale)
+  * Scroll-reveal animations
 
 * 🔐 **Authentication**
 
-  * Login interface
-  * User-focused authentication workflow
+  * Login / Sign-up interface with animated SVG wave background
+  * Toggle between login and sign-up
+  * Password visibility toggle
 
 * 🛍️ **Product Experience**
 
   * Product browsing
-  * Product details
-  * Organized product interface
+  * Product details with image gallery, color/size selectors, and quantity counter
+  * Star-rating review form
+  * Related products
+  * Wishlist toggle
 
 * 🛒 **Shopping Cart**
 
-  * Add products to cart
-  * Review selected products
-  * Manage cart items
-
-* 💳 **Checkout**
-
-  * Checkout page
-  * Order information interface
-  * Structured purchasing workflow
+  * Add products to cart (React Context + localStorage persistence)
+  * Cart dropdown in the header with quantity controls
+  * Cart page with item management and order summary (discount + taxes)
+  * Checkout page with live credit card preview and flip animation
 
 * 📱 **Responsive Design**
 
-  * Mobile-friendly layout
+  * Mobile-friendly layout with hamburger menu
   * Responsive across different screen sizes
-
-* 🔎 **SEO-Friendly Structure**
-
-  * Semantic HTML
-  * Structured page content
-  * Responsive and accessible layout considerations
 
 ---
 
@@ -59,33 +52,44 @@ The project was built to strengthen my understanding of frontend development, re
 
 ### Frontend
 
-* HTML5
-* CSS3
-* JavaScript
-* Bootstrap
+* **React 19** (functional components, hooks, Context API)
+* **Tailwind CSS 4** (utility-first styling)
+* **Vite 8** (build tool & dev server)
+* **React Router 7** (client-side routing)
+* **Lucide React** (icons)
 
 ### Tools
 
+* Node.js
+* npm
 * Git
 * GitHub
 * VS Code
 
 ---
 
-## 📁 Pages
-
-The application currently includes the following main pages:
+## 📁 Structure
 
 ```text
-Home
-│
-├── Login
-│
-├── Products
-│
-├── Cart
-│
-└── Checkout
+src/
+├── main.jsx                 # React entry point
+├── App.jsx                  # Route definitions
+├── index.css                # Tailwind + custom theme & animations
+├── data/products.js         # Product catalog
+├── context/CartContext.jsx  # Cart state (localStorage persistence)
+├── components/
+│   ├── Layout.jsx           # Shared header/footer wrapper
+│   ├── Header.jsx           # Top bar, nav, search, cart dropdown
+│   ├── Footer.jsx           # Footer + scroll-to-top button
+│   ├── CartMenu.jsx         # Header cart dropdown
+│   ├── ProductCard.jsx      # Reusable product card
+│   └── Reveal.jsx           # Scroll-reveal animation wrapper
+└── pages/
+    ├── HomePage.jsx         # Slider, ads, brands, tabs, blogs
+    ├── ProductPage.jsx      # Product details + reviews
+    ├── CartPage.jsx         # Cart items + order summary
+    ├── CheckoutPage.jsx     # Payment form + card preview
+    └── LoginPage.jsx        # Login / sign-up
 ```
 
 ---
@@ -94,7 +98,7 @@ Home
 
 ### Prerequisites
 
-You only need a modern web browser to run the project.
+* Node.js 18+
 
 ### Installation
 
@@ -110,9 +114,29 @@ Navigate into the project:
 cd e-store
 ```
 
-Open the project in your preferred development environment.
+Install dependencies:
 
-If the project uses a local development server, run it according to your environment.
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
 
 ---
 
@@ -125,32 +149,27 @@ https://e-store-rust.vercel.app/
 
 ## 🎯 What I Learned
 
-Building this project helped me improve my understanding of:
-
-* HTML semantic structure
-* CSS layout and responsive design
-* Bootstrap components and utilities
-* JavaScript DOM manipulation
-* Building multi-page websites
+* React component architecture and hooks
+* Context API for state management
+* Client-side routing with React Router
+* Utility-first styling with Tailwind CSS
+* Building single-page applications with Vite
 * Shopping cart workflows
 * Form and checkout interfaces
 * Responsive web development
-* Git and GitHub
 
 ---
 
 ## 🔮 Future Improvements
 
-Potential improvements for future versions include:
-
 * 🔐 Full backend authentication
 * 🗄️ Database integration
-* 🛒 Persistent shopping cart
+* 🛒 A more advanced persistent shopping cart
 * 💳 Real payment integration
 * 📦 Order tracking
 * 👤 User dashboard
 * 🔎 Advanced product filtering
-* ❤️ Wishlist functionality
+* ❤️ Full wishlist page
 * 🧑‍💼 Admin dashboard
 
 ---

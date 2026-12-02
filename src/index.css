@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-tangerine: "Tangerine", cursive;
+  --font-raleway: "Raleway", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-bangers: "Bangers", cursive;
+  --font-blinker: "Blinker", sans-serif;
+
+  --color-navy: #00173d;
+  --color-dark: #000000db;
+  --color-green: #35ad66;
+  --color-sale: #ff5656;
+  --color-gold: #ff9c1a;
+  --color-skyblue: #2165d3;
+
+  --animate-updown: updown 4s ease-in-out infinite;
+  --animate-left: left 1s ease-in 1;
+  --animate-down: down 1s ease-in 1;
+  --animate-show: show 1s ease 1;
+
+  @keyframes updown {
+    0% {
+      top: 50px;
+    }
+    50% {
+      top: 100px;
+    }
+    100% {
+      top: 50px;
+    }
+  }
+  @keyframes left {
+    from {
+      left: -120px;
+    }
+    to {
+      left: 120px;
+    }
+  }
+  @keyframes down {
+    from {
+      top: -500px;
+    }
+    to {
+      top: 5px;
+    }
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: hsl(0 0% 50% / 0.1);
+  margin: 0;
+}
+
+/* scroll reveal */
+@keyframes revealIn {
+  from {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateX(-150px);
+  transition: 1s all ease;
+}
+.reveal.active {
+  transform: translateX(0);
+  opacity: 1;
+  animation: revealIn 1s ease;
+}
+
+/* brand carousel overlay sweep */
+.brand-sweep:hover::after {
+  top: 549px;
+  left: -260px;
+  transition: all 0.8s;
+}
+.brand-sweep::after {
+  content: "";
+  background-color: #fff;
+  width: 1092px;
+  height: 646px;
+  position: absolute;
+  top: -537px;
+  left: 0px;
+  opacity: 0.3;
+  transform: rotate(26deg);
+}
+
+/* wishlist tooltip */
+.wish--tooltip::after {
+  content: attr(data-tooltip);
+  display: none;
+  position: absolute;
+  top: 30px;
+  background-color: #000000ba;
+  color: #fff;
+  font-size: 10px;
+  padding: 10px 20px;
+  text-align: center;
+  left: -40px;
+  line-height: 15px;
+  border-radius: 10px;
+}
+.wish--tooltip:hover::after {
+  display: block;
+}
+
+/* card flip for checkout */
+.flip {
+  transform: rotateY(180deg);
+  transition: all 1s;
+}
+.flipBack {
+  transform: rotateY(0deg);
+  transition: all 1s;
+}
+
+/* product image gallery slider */
+.img-showcase {
+  display: flex;
+  width: 100%;
+  transition: all 0.5s ease;
+}
+.img-showcase a,
+.img-showcase img {
+  min-width: 100%;
+}
+
+/* accordion content visibility */
+details .accordion-body {
+  display: none;
+}
+details[open] .accordion-body {
+  display: block;
+  animation: revealIn 0.5s ease;
+}
+
+/* login wave svg background */
+.login-bg svg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+  background-color: #0e4166;
+  background-image: linear-gradient(to bottom, rgb(3 57 103), #256c96);
+}
+
+/* gradient text for ads */
+.gradient-text {
+  background: linear-gradient(0deg, #b441c9, #5589e0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
