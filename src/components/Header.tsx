@@ -12,7 +12,7 @@ import {
 import { useCart } from "../context/CartContext";
 import CartMenu from "./CartMenu";
 
-const womenCategory = {
+const womenCategory: Record<string, string[]> = {
   "women clothing": [
     "dresses",
     "top & tees",

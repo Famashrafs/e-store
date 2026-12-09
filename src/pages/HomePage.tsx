@@ -1,12 +1,19 @@
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import Reveal from "../components/Reveal";
-import { products } from "../data/products";
+import { categories, products } from "../data/products";
+import type { CategoryId } from "../types";
 
 /* ---------------- hero slider ---------------- */
 
-function useCarousel(length, interval = 5000) {
+function useCarousel(
+  length: number,
+  interval = 5000
+): {
+  current: number;
+  setCurrent: Dispatch<SetStateAction<number>>;
+} {
   const [current, setCurrent] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => {
@@ -231,7 +238,7 @@ function Ads() {
 
 const brands = ["zara", "gucci", "nike", "versace", "adidas"];
 
-function BrandCarousel({ brand }) {
+function BrandCarousel({ brand }: { brand: string }) {
   const images = [1, 2, 3, 4].map((i) => `/img/brands/${brand}-${i}.jpg`);
   const { current, setCurrent } = useCarousel(4, 4000);
 
@@ -271,19 +278,13 @@ function Brands() {
 
 /* ---------------- tabs ---------------- */
 
-const tabs = [
-  { id: "best", label: "Best Seller" },
-  { id: "new", label: "New Arrival" },
-  { id: "sale", label: "Sale" },
-];
-
 function StoreTabs() {
-  const [activeTab, setActiveTab] = useState("best");
+  const [activeTab, setActiveTab] = useState<CategoryId>("best");
 
   return (
     <section className="px-6 py-6">
       <div className="role-tablist flex gap-4 justify-center mb-4">
-        {tabs.map((tab) => (
+        {categories.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
@@ -315,7 +316,12 @@ function StoreTabs() {
 
 /* ---------------- blogs ---------------- */
 
-const blogs = [
+interface Blog {
+  img: string;
+  title: string;
+}
+
+const blogs: Blog[] = [
   { img: "/img/blog-1.jpg", title: "new designs out now" },
   { img: "/img/blog-2.jpg", title: "new designs out now" },
   { img: "/img/blog-3.jpg", title: "new designs out now" },

@@ -1,7 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-function Reveal({ children, className = "" }) {
-  const ref = useRef(null);
+interface RevealProps {
+  children: ReactNode;
+  className?: string;
+}
+
+function Reveal({ children, className = "" }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;

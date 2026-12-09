@@ -1,16 +1,10 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  Heart,
-  ShoppingCart,
-  Share2,
-  Star,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { Heart, ShoppingCart, Share2, Star } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { productById, products } from "../data/products";
 import ProductCard from "../components/ProductCard";
+import type { Product } from "../types";
 
 const defaultImages = [
   "/img/product-review-4.jpg",
@@ -19,13 +13,19 @@ const defaultImages = [
   "/img/product-review-3.jpg",
 ];
 
+const fallbackProduct: Product = {
+  id: -1,
+  category: "best",
+  name: "Product Name",
+  price: 0,
+  image: "/img/product-review-4.jpg",
+  rating: 0,
+  ratingCount: "",
+};
+
 function ProductPage() {
   const { id } = useParams();
-  const product = productById(id) || {
-    name: "Product Name",
-    price: 0,
-    image: defaultImages[0],
-  };
+  const product = productById(id ?? "") || fallbackProduct;
   const { addToCart } = useCart();
 
   const [activeImg, setActiveImg] = useState(0);

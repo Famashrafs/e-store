@@ -128,7 +128,7 @@ function CheckoutPage() {
   );
 }
 
-function maskCardNumber(num) {
+function maskCardNumber(num: string): string {
   if (!num) return "";
   const visible = 4;
   const maskedLength = Math.max(0, num.length - visible * 2);

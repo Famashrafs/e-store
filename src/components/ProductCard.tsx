@@ -2,8 +2,13 @@ import { Link } from "react-router-dom";
 import { Heart, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
+import type { Product } from "../types";
 
-function ProductCard({ product }) {
+interface ProductCardProps {
+  product: Product;
+}
+
+function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
   const [wishlist, setWishlist] = useState(false);
 

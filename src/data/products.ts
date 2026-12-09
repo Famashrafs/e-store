@@ -1,4 +1,12 @@
-export const products = [
+import type { Category, Product } from "../types";
+
+export const categories: Category[] = [
+  { id: "best", label: "Best Seller" },
+  { id: "new", label: "New Arrival" },
+  { id: "sale", label: "Sale" },
+];
+
+export const products: Product[] = [
   {
     id: 1,
     category: "best",
@@ -217,5 +225,5 @@ export const products = [
   },
 ]
 
-export const productById = (id) =>
-  products.find((p) => p.id === Number(id))
+export const productById = (id: string | number): Product | undefined =>
+  products.find((product) => product.id === Number(id));

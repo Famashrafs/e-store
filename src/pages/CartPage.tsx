@@ -3,12 +3,12 @@ import { Trash2, ArrowRight } from "lucide-react";
 import { useCart } from "../context/CartContext";
 
 function CartPage() {
-  const { cart, increment, decrement, removeFromCart, totalPrice, totalProducts } =
-    useCart();
+  const { cart, removeFromCart, totalPrice, totalProducts } = useCart();
 
   const discount = 0.2;
   const tax = 0.1;
-  const orderTotal = totalPrice - totalPrice * discount + parseInt(totalPrice * tax);
+  const orderTotal =
+    totalPrice - totalPrice * discount + parseInt(String(totalPrice * tax));
 
   if (cart.length === 0) {
     return (
