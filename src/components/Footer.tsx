@@ -1,6 +1,49 @@
-import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
+import Logo from "./Logo";
+
+/**
+ * Sample store details for the demo. They are placeholders, not the real shop
+ * details: the address, the phone number, the domain and the social handles
+ * are all invented and marked as sample data in the footer itself. Swap them
+ * for the real ones before the site goes anywhere public.
+ */
+const storeDetails = {
+  blurb:
+    "Clothing, shoes and everyday things picked for people who want good pieces without the fuss.",
+  address: "24 Sharia El-Geish, Assiut 71515, Egypt",
+  phone: "+20 100 000 0000",
+  phoneHref: "tel:+201000000000",
+  email: "hello@e-store.example",
+  site: "www.e-store.example",
+  siteHref: "https://www.e-store.example",
+};
+
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/e-store.example" },
+  { label: "Facebook", href: "https://www.facebook.com/e-store.example" },
+  { label: "X", href: "https://x.com/e_store_example" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/e-store-example" },
+];
+
+/**
+ * Links that go somewhere real. The shop pages, the cart, the wishlist and
+ * the sign-in are the only destinations this site has, so they are the only
+ * ones listed here.
+ */
+const footerLinks = [
+  { label: "Best Seller", to: "/shop?category=best" },
+  { label: "New Arrival", to: "/shop?category=new" },
+  { label: "Sale", to: "/shop?category=sale" },
+  { label: "All products", to: "/shop" },
+  { label: "Wishlist", to: "/wishlist" },
+  { label: "Cart", to: "/cart" },
+  { label: "Sign in", to: "/login" },
+];
+
+const detailLabel =
+  "text-[0.65rem] font-bold uppercase tracking-[0.18em] text-on-night/50";
 
 function Footer() {
   const [showTop, setShowTop] = useState(false);
@@ -15,87 +58,114 @@ function Footer() {
 
   return (
     <>
-      <footer className="w-full bg-[#000000db] text-white flex flex-wrap py-16 px-10 lg:px-28 gap-8">
-        <div className="w-full lg:w-[20%] mx-5">
-          <img
-            src="/img/logoWhite.png"
-            alt="logo"
-            className="w-[170px] h-[100px] mb-4"
-          />
-          <p className="text-sm leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum
-            obcaecati voluptate vel! Vel repudiandae blanditiis officia!
-          </p>
-          <div className="flex gap-2 mt-4">
-            <img src="/img/visa.jpg" alt="" className="w-[75px] h-[40px]" />
-            <img src="/img/mastercard.png" alt="" className="w-[75px] h-[40px]" />
-            <img src="/img/paypal.png" alt="" className="w-[75px] h-[40px]" />
+      <footer className="bg-night px-6 py-12 text-on-night">
+        <div className="mx-auto max-w-[80rem]">
+          <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
+            <div className="max-w-[22rem]">
+              <Link to="/" aria-label="Store home" className="inline-flex">
+                <Logo
+                  tone="light"
+                  className="h-[52px] w-[176px] object-contain object-left"
+                />
+              </Link>
+              <p className="mt-5 text-sm leading-relaxed text-on-night/70">
+                {storeDetails.blurb}
+              </p>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+              <div>
+                <p className={`m-0 ${detailLabel}`}>Visit</p>
+                <address className="mt-3 text-sm not-italic leading-relaxed text-on-night/80">
+                  {storeDetails.address}
+                </address>
+              </div>
+
+              <div>
+                <p className={`m-0 ${detailLabel}`}>Call</p>
+                <p className="mt-3 text-sm">
+                  <a
+                    href={storeDetails.phoneHref}
+                    className="text-on-night/80 no-underline transition-colors hover:text-gold"
+                  >
+                    {storeDetails.phone}
+                  </a>
+                </p>
+                <p className={`m-0 mt-6 ${detailLabel}`}>Write</p>
+                <p className="mt-3 text-sm">
+                  <a
+                    href={`mailto:${storeDetails.email}`}
+                    className="text-on-night/80 no-underline transition-colors hover:text-gold"
+                  >
+                    {storeDetails.email}
+                  </a>
+                </p>
+              </div>
+
+              <div>
+                <p className={`m-0 ${detailLabel}`}>Site</p>
+                <p className="mt-3 text-sm">
+                  <a
+                    href={storeDetails.siteHref}
+                    className="text-on-night/80 no-underline transition-colors hover:text-gold"
+                  >
+                    {storeDetails.site}
+                  </a>
+                </p>
+              </div>
+
+              <div>
+                <p className={`m-0 ${detailLabel}`}>Follow</p>
+                <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
+                  {socialLinks.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm text-on-night/80 no-underline transition-colors hover:text-gold"
+                      >
+                        {social.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="w-full lg:w-[20%] mx-5">
-          <h4 className="mt-10 lg:mt-16 font-bold">About</h4>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">about us</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">career</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">privacy policy</Link></p>
-        </div>
-        <div className="w-full lg:w-[20%] mx-5">
-          <h4 className="mt-10 lg:mt-16 font-bold">Help</h4>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">Help center</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">FAQ</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">accessibility</Link></p>
-        </div>
-        <div className="w-full lg:w-[20%] mx-5">
-          <h4 className="mt-10 lg:mt-16 font-bold">More</h4>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">Blog</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">Our story</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">Products</Link></p>
-          <p className="my-3"><Link to="/" className="text-white no-underline hover:text-gray-400">shipping</Link></p>
-        </div>
-        <div className="w-full lg:w-[20%] mx-5">
-          <h4 className="mt-10 lg:mt-16 font-bold">Contact</h4>
-          <div className="flex items-center gap-2 mt-3 mb-5">
-            <img src="/img/address.png" alt="address" className="w-5 h-5" />
-            <span className="text-sm">93 NORTH 9TH STREET, BROOKLYN NY 11211</span>
-          </div>
-          <div className="flex items-center gap-2 mb-4">
-            <img src="/img/site.png" alt="site" className="w-5 h-5" />
-            <span>www.e-store.com</span>
-          </div>
-          <div className="flex gap-1">
-            <img
-              src="/img/instagram.png"
-              alt="instagram"
-              className="w-8 h-8 cursor-pointer hover:scale-110 transition-all grayscale hover:grayscale-0"
-            />
-            <img
-              src="/img/facebook.png"
-              alt="facebook"
-              className="w-8 h-8 cursor-pointer hover:scale-110 transition-all grayscale hover:grayscale-0"
-            />
-            <img
-              src="/img/twitter.png"
-              alt="twitter"
-              className="w-8 h-8 cursor-pointer hover:scale-110 transition-all grayscale hover:grayscale-0"
-            />
-            <img
-              src="/img/linkedin.png"
-              alt="linkedin"
-              className="w-8 h-8 cursor-pointer hover:scale-110 transition-all grayscale hover:grayscale-0"
-            />
-          </div>
+
+          <nav aria-label="Footer" className="mt-10 border-t border-on-night/10 pt-8">
+            <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-3 p-0">
+              {footerLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-xs font-bold uppercase tracking-[0.16em] text-on-night/80 no-underline transition-colors hover:text-gold"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </footer>
-      <div className="flex items-center justify-center bg-[#181515] text-white py-2">
-        <p className="mx-3 text-sm">made by Fam Ashraf</p>
-        <span className="text-sm">&copy;</span>
+
+      <div className="bg-night px-6 pb-8 text-on-night/60">
+        <div className="mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-2 border-t border-on-night/10 pt-6 text-[0.7rem] uppercase tracking-[0.18em]">
+          <p className="m-0">&copy; {new Date().getFullYear()} Store</p>
+          <p className="m-0">Store details and social links are sample data</p>
+          <p className="m-0">made by Fam Ashraf</p>
+        </div>
       </div>
 
       {showTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-5 right-5 z-50 w-12 h-12 bg-gray-200 rounded-full border-none cursor-pointer flex items-center justify-center shadow-lg"
+          aria-label="Back to top"
+          className="fixed bottom-5 right-5 z-50 flex h-12 w-12 cursor-pointer items-center justify-center border-none bg-cream text-ink shadow-float"
         >
-          <ArrowUp size={28} />
+          <ArrowUp size={24} />
         </button>
       )}
     </>

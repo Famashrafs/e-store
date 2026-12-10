@@ -10,15 +10,19 @@ function Layout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const isLoginPage = pathname === "/login";
+  // The auth pages own the whole viewport, so the site header and footer stay out of them.
+  const isAuthPage =
+    pathname === "/login" ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password";
 
   return (
     <div className="min-h-screen flex flex-col">
-      {!isLoginPage && <Header />}
+      {!isAuthPage && <Header />}
       <main className="flex-1">
         <Outlet />
       </main>
-      {!isLoginPage && <Footer />}
+      {!isAuthPage && <Footer />}
     </div>
   );
 }

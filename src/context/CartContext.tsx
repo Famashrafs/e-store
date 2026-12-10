@@ -88,6 +88,14 @@ function loadCart(): CartState {
 function cartReducer(cart: CartState, action: CartAction): CartState {
   switch (action.type) {
     case "ADD": {
+      // Never more than the catalog says is available.
+      const available = action.product.stock;
+
+      if (available <= 0) {
+        return cart;
+      }
+
+      const requested = Math.max(1, action.quantity);
       const existing = cart.find(
         (item) => item.productId === action.product.id
       );
@@ -95,7 +103,10 @@ function cartReducer(cart: CartState, action: CartAction): CartState {
       if (existing) {
         return cart.map((item) =>
           item.productId === action.product.id
-            ? { ...item, quantity: item.quantity + 1 }
+            ? {
+                ...item,
+                quantity: Math.min(item.quantity + requested, available),
+              }
             : item
         );
       }
@@ -105,9 +116,26 @@ function cartReducer(cart: CartState, action: CartAction): CartState {
         {
           productId: action.product.id,
           product: action.product,
-          quantity: 1,
+          quantity: Math.min(requested, available),
         },
       ];
+    }
+    case "SET_QUANTITY": {
+      const available = cart.find(
+        (item) => item.productId === action.productId
+      )?.product.stock;
+
+      return cart.map((item) =>
+        item.productId === action.productId
+          ? {
+              ...item,
+              quantity: Math.min(
+                Math.max(1, Math.round(action.quantity)),
+                Math.max(1, available ?? action.quantity)
+              ),
+            }
+          : item
+      );
     }
     case "REMOVE":
       return cart.filter((item) => item.productId !== action.productId);
@@ -141,9 +169,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [cart]);
 
-  const addToCart = (product: Product) => dispatch({ type: "ADD", product });
+  const addToCart = (product: Product, quantity = 1) =>
+    dispatch({ type: "ADD", product, quantity });
   const removeFromCart = (productId: number) =>
     dispatch({ type: "REMOVE", productId });
+  const setQuantity = (productId: number, quantity: number) =>
+    dispatch({ type: "SET_QUANTITY", productId, quantity });
   const increment = (productId: number) =>
     dispatch({ type: "INCREMENT", productId });
   const decrement = (productId: number) =>
@@ -165,6 +196,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         cart,
         addToCart,
         removeFromCart,
+        setQuantity,
         increment,
         decrement,
         clearCart,

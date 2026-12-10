@@ -9,9 +9,27 @@
       href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Blinker:wght@700&family=Montserrat:wght@700&family=Raleway:wght@400;700&family=Tangerine&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#101820" />
     <title>E-Store</title>
   </head>
   <body>
+    <script>
+      // Applies the saved theme before anything paints, so dark mode never
+      // flashes white on load.
+      (function () {
+        try {
+          var saved = localStorage.getItem("e-store-theme");
+          var dark =
+            saved === "dark" ||
+            (saved !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (error) {
+          /* private mode: the default light theme is fine */
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

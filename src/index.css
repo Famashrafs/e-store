@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark mode is a class on <html>, set by the theme toggle and by the inline
+   script in index.html, not the operating system setting alone. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-bebas: "Bebas Neue", sans-serif;
   --font-tangerine: "Tangerine", cursive;
@@ -8,12 +12,50 @@
   --font-bangers: "Bangers", cursive;
   --font-blinker: "Blinker", sans-serif;
 
-  --color-navy: #00173d;
-  --color-dark: #000000db;
-  --color-green: #35ad66;
-  --color-sale: #ff5656;
-  --color-gold: #ff9c1a;
-  --color-skyblue: #2165d3;
+  /* ---------------------------------------------------------------
+     THEME. This block is the whole colour scheme: change these values
+     and every page follows. Nothing else in the app hard-codes a colour.
+       cream/card  page and card surfaces (white)
+       sand        tinted panel behind cards and inputs
+       sky         the big brand panel (hero, banners)
+       ink         body text and solid buttons (black)
+       night       the darkest surface (top bar, footers)
+       gold        the accent - buttons, rules, links, hover
+       muted       secondary text
+       line        hairlines and borders
+     --------------------------------------------------------------- */
+  --color-cream: #ffffff;
+  --color-card: #ffffff;
+  --color-sand: #e7f5fb;
+  --color-sky: #1e87a4;
+  --color-ink: #111111;
+  --color-muted: #59636a;
+  --color-gold: #2b9cc0;
+  --color-night: #0b0b0b;
+  --color-success: #1f7a4d;
+  --color-sale: #c0392b;
+  --color-line: #e3e6e8;
+  /* Decorative marks that must stay visible without shouting: empty rating
+     stars, disabled arrows. */
+  --color-faint: #b3bbc0;
+  /* Text that sits on the fixed dark surfaces (top bar, footer, campaign
+     panels). It stays white in both themes. */
+  --color-on-night: #ffffff;
+  /* The payment card face. It has its own colours because a card is a card in
+     both themes: dark in light mode would vanish against a dark page. */
+  --color-card-face: #0d1b21;
+  --color-on-card: #a9dcea;
+  --color-chip: #c9a227;
+
+  /* The older token names point at the same palette, so components written
+     against them pick up the theme without a rewrite. */
+  --color-navy: #111111;
+  --color-dark: #0b0b0b;
+  --color-green: #1f7a4d;
+  --color-skyblue: #1e87a4;
+
+  --shadow-pill: 0 10px 30px -12px rgba(16, 36, 63, 0.45);
+  --shadow-float: 0 24px 60px -28px rgba(16, 36, 63, 0.55);
 
   --animate-updown: updown 4s ease-in-out infinite;
   --animate-left: left 1s ease-in 1;
@@ -61,8 +103,34 @@
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Dark mode is the same theme block with the surfaces and the text swapped.
+   Nothing else in the app needs to know: every component reads the tokens. */
+html.dark {
+  --color-cream: #0c0f11;
+  --color-card: #15191c;
+  --color-sand: #1c2328;
+  --color-sky: #14313c;
+  --color-ink: #eef2f4;
+  --color-muted: #9aa6ad;
+  --color-gold: #6ccbe8;
+  --color-night: #000000;
+  --color-line: #2a3238;
+  --color-faint: #66727a;
+  --color-card-face: #1b3945;
+  --color-on-card: #cbeefb;
+  --color-chip: #e3c05a;
+  --color-success: #4ec78d;
+  --color-sale: #ff8577;
+  --color-navy: #eef2f4;
+  --color-dark: #000000;
+  --color-green: #4ec78d;
+  --color-skyblue: #14313c;
+  color-scheme: dark;
+}
+
 body {
-  background-color: hsl(0 0% 50% / 0.1);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   margin: 0;
 }
 
@@ -88,22 +156,46 @@ body {
   animation: revealIn 1s ease;
 }
 
-/* brand carousel overlay sweep */
-.brand-sweep:hover::after {
-  top: 549px;
-  left: -260px;
+/* How strong the glass sweep reads on the payment card. The dark card face
+   is lighter, so the same white panel would read heavier there; it gets less. */
+:root {
+  --card-sweep-opacity: 0.2;
+}
+
+html.dark {
+  --card-sweep-opacity: 0.13;
+}
+
+/* The glass sweep he made for the brand images. One translucent panel,
+   rotated, parked just outside the box; on hover it slides across the box
+   once. The brand strip keeps the original numbers as the defaults, and
+   anything else that wants the same shine sets the --sweep-* values on it
+   (the payment card does, in CheckoutPage). */
+.brand-sweep,
+.glass-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-sweep::after,
+.glass-sweep::after {
+  content: "";
+  background-color: var(--sweep-color, var(--color-card));
+  width: var(--sweep-w, 1092px);
+  height: var(--sweep-h, 646px);
+  position: absolute;
+  top: var(--sweep-from-top, -537px);
+  left: var(--sweep-from-left, 0px);
+  opacity: var(--sweep-opacity, 0.3);
+  transform: rotate(26deg);
+  pointer-events: none;
   transition: all 0.8s;
 }
-.brand-sweep::after {
-  content: "";
-  background-color: #fff;
-  width: 1092px;
-  height: 646px;
-  position: absolute;
-  top: -537px;
-  left: 0px;
-  opacity: 0.3;
-  transform: rotate(26deg);
+
+.brand-sweep:hover::after,
+.glass-sweep:hover::after {
+  top: var(--sweep-to-top, 549px);
+  left: var(--sweep-to-left, -260px);
 }
 
 /* wishlist tooltip */
@@ -112,8 +204,8 @@ body {
   display: none;
   position: absolute;
   top: 30px;
-  background-color: #000000ba;
-  color: #fff;
+  background-color: color-mix(in srgb, var(--color-night) 73%, transparent);
+  color: var(--color-cream);
   font-size: 10px;
   padding: 10px 20px;
   text-align: center;
@@ -155,23 +247,78 @@ details[open] .accordion-body {
   animation: revealIn 0.5s ease;
 }
 
-/* login wave svg background */
-.login-bg svg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  display: block;
-  background-color: #0e4166;
-  background-image: linear-gradient(to bottom, rgb(3 57 103), #256c96);
+/* sign-in page background, from the palette */
+/* The sign-in brand panel is a fixed dark surface in both themes, so it is
+   built from night, never from ink (which flips to a light colour in dark). */
+.login-bg {
+  background-color: var(--color-night);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-night),
+    color-mix(in srgb, var(--color-night) 70%, var(--color-gold))
+  );
 }
 
 /* gradient text for ads */
-.gradient-text {
-  background: linear-gradient(0deg, #b441c9, #5589e0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* The promo block's product glow, derived from the gold token. */
+.promo-glow {
+  filter: drop-shadow(
+      -35px 0 28px color-mix(in srgb, var(--color-gold) 45%, transparent)
+    )
+    drop-shadow(
+      20px -20px 20px color-mix(in srgb, var(--color-gold) 30%, transparent)
+    );
+}
+
+/* ---------------------------------------------------------------
+   404 page. The hanger hangs off the top of the 0 and swings from
+   the point where it hooks on. Everything stops for anyone who asked
+   their system for less motion.
+   --------------------------------------------------------------- */
+@keyframes hanger-swing {
+  0%,
+  100% {
+    transform: rotate(-4.5deg);
+  }
+  50% {
+    transform: rotate(4.5deg);
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hanger-swing {
+  transform-box: view-box;
+  transform-origin: 380px 332px;
+  animation: hanger-swing 5s ease-in-out infinite;
+}
+
+.settle-in {
+  animation: settle-in 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanger-swing,
+  .settle-in {
+    animation: none;
+    transform: none;
+  }
+
+  /* A block that starts hidden must not stay hidden for someone who asked
+     their system for less motion. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }

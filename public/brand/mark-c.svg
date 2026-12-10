@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="E"><mask id="cut-c">
+    <rect x="10" y="10" width="100" height="100" rx="50" fill="#fff"/>
+    <g fill="#000"><rect x="38" y="36" width="13.600000000000001" height="44"/>
+<rect x="38" y="36" width="40" height="8.8"/>
+<rect x="38" y="53.6" width="32.8" height="8.8"/>
+<rect x="38" y="71.2" width="40" height="8.8"/></g>
+  </mask>
+  <rect x="10" y="10" width="100" height="100" rx="50" fill="#2B9CC0" mask="url(#cut-c)"/></svg>

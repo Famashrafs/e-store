@@ -12,6 +12,50 @@ dist
 dist-ssr
 *.local
 
+# Secrets: never commit real keys.
+# Every env variant is ignored, in every folder, and only the templates stay.
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+
+# Keys, certificates and key stores.
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.crt
+*.der
+*.p8
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*.ppk
+
+# Service-account, cloud and credential files.
+*service-account*.json
+*serviceaccount*.json
+*service_account*.json
+*credentials*.json
+*secret*.json
+google-services.json
+GoogleService-Info.plist
+firebase-adminsdk*.json
+*-auth.json
+
+# Tool credentials and local cloud state.
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+.gcloud/
+.vercel/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
