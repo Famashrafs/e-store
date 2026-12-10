@@ -3,7 +3,7 @@
 ## What gets deployed
 
 - The Vite build in `dist/` as the static site.
-- One Node function, `api/index.ts`, which wraps the Express app and answers everything under `/api/*`.
+- One Node function, `api/index.js`, which wraps the Express app and answers everything under `/api/*`. It is built from `server/src/vercel.ts` by `scripts/build-api.mjs` during `npm run build`, and the built file is committed so Vercel always has it. Vercel runs `api/` unbundled as plain Node ESM, so the function must not contain relative imports of TypeScript source: bundling is what keeps it loading.
 - `vercel.json` pins the settings: build command, output directory, and two rewrites. `/api/*` goes to the function, every other path falls back to `index.html` so client routes such as `/product/1` survive a refresh.
 
 ## Project settings

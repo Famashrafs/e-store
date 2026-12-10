@@ -95,7 +95,7 @@ want live payments:
    decision, not a code one.
 4. **A domain with HTTPS.** The webhook must be reachable at a stable public
    URL, e.g. `https://your-domain/api/payments/webhook`. Vercel works; the
-   current `api/index.ts` already deploys the Express app there.
+   current `api/index.js` function already deploys the Express app there.
 5. **Register the webhook URL and the return URL** in the provider dashboard.
 6. **Write the boring pages**: terms of sale, refund and cancellation policy,
    delivery times and costs, and a support contact. Providers ask for these

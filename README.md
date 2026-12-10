@@ -81,7 +81,10 @@ The project covers a complete frontend shopping flow, from the landing page and 
 
 ```text
 api/
-└── index.ts                 # Vercel serverless entry for the Express API
+└── index.js                 # Built by scripts/build-api.mjs; the deployed Vercel function
+
+scripts/
+└── build-api.mjs            # Bundles server/src/vercel.ts into api/index.js
 
 server/
 ├── src/

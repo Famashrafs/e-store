@@ -1,10 +1,16 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import app from "../server/src/app";
-import { connectToDatabase } from "../server/src/db/connect";
+import app from "./app";
+import { connectToDatabase } from "./db/connect";
 
 /**
- * Vercel serverless entry. The function is routed from /api/* and wraps the
- * same Express app the local server uses, so both paths behave identically.
+ * The Vercel serverless entry, bundled by scripts/build-api.mjs into
+ * api/index.js. It wraps the same Express app the local server uses, so both
+ * paths behave identically.
+ *
+ * This file is not the deployed function itself: Vercel runs api/index.js, and
+ * that file is a single self-contained bundle. Keeping the handler here means
+ * Vercel never has to resolve a relative import of TypeScript source at
+ * runtime, which is what broke the deployed function.
  */
 let connection: Promise<void> | null = null;
 
