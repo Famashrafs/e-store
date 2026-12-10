@@ -25,6 +25,24 @@ var HttpError = class extends Error {
   }
 };
 
+// server/src/db/connect.ts
+import mongoose from "mongoose";
+function getMongoUri() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error(
+      "MONGODB_URI is not set. Copy server/.env.example to .env and point it at your database."
+    );
+  }
+  return uri;
+}
+async function connectToDatabase(uri = getMongoUri()) {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+  await mongoose.connect(uri);
+}
+
 // server/src/lib/cookies.ts
 var SESSION_COOKIE = "sid";
 function readCookie(req, name) {
@@ -75,7 +93,7 @@ function clearSessionCookie(res) {
 import { createHash, randomBytes } from "node:crypto";
 
 // server/src/models/userModel.ts
-import mongoose, { Schema } from "mongoose";
+import mongoose2, { Schema } from "mongoose";
 var userSchema = new Schema(
   {
     email: {
@@ -105,7 +123,7 @@ var userSchema = new Schema(
   },
   { timestamps: true, versionKey: false }
 );
-var UserModel = mongoose.model("User", userSchema);
+var UserModel = mongoose2.model("User", userSchema);
 function toRecord(doc) {
   return {
     id: doc._id.toString(),
@@ -152,7 +170,7 @@ var userRepository = {
     ).exec();
   },
   async findById(id) {
-    if (!mongoose.isValidObjectId(id)) {
+    if (!mongoose2.isValidObjectId(id)) {
       return null;
     }
     const doc = await UserModel.findById(id).exec();
@@ -165,7 +183,7 @@ var userRepository = {
     ).exec();
   },
   async updateProfile(id, patch) {
-    if (!mongoose.isValidObjectId(id)) {
+    if (!mongoose2.isValidObjectId(id)) {
       return null;
     }
     const doc = await UserModel.findByIdAndUpdate(
@@ -184,7 +202,7 @@ var userRepository = {
 };
 
 // server/src/models/sessionModel.ts
-import mongoose2, { Schema as Schema2 } from "mongoose";
+import mongoose3, { Schema as Schema2 } from "mongoose";
 var sessionSchema = new Schema2(
   {
     tokenHash: { type: String, required: true, unique: true, index: true },
@@ -194,7 +212,7 @@ var sessionSchema = new Schema2(
   { versionKey: false }
 );
 sessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
-var SessionModel = mongoose2.model("Session", sessionSchema);
+var SessionModel = mongoose3.model("Session", sessionSchema);
 var sessionRepository = {
   async create({ tokenHash, userId, expiresAt }) {
     await SessionModel.create({ tokenHash, userId, expiresAt });
@@ -1019,7 +1037,7 @@ var accountRoutes_default = router;
 import { Router as Router2 } from "express";
 
 // server/src/models/productModel.ts
-import mongoose3, { Schema as Schema3 } from "mongoose";
+import mongoose4, { Schema as Schema3 } from "mongoose";
 var productSchema = new Schema3({
   id: { type: Number, required: true, unique: true, index: true },
   category: {
@@ -1085,7 +1103,7 @@ var productSchema = new Schema3({
   },
   description: { type: String, default: "" }
 }, { versionKey: false });
-var ProductModel = mongoose3.model("Product", productSchema);
+var ProductModel = mongoose4.model("Product", productSchema);
 function toProduct(doc) {
   return {
     id: doc.id,
@@ -1280,10 +1298,10 @@ var productRepository = {
 };
 
 // server/src/services/imageService.ts
-import mongoose5 from "mongoose";
+import mongoose6 from "mongoose";
 
 // server/src/models/imageModel.ts
-import mongoose4, { Schema as Schema4 } from "mongoose";
+import mongoose5, { Schema as Schema4 } from "mongoose";
 var imageSchema = new Schema4({
   contentType: { type: String, required: true },
   bytes: { type: Number, required: true },
@@ -1292,7 +1310,7 @@ var imageSchema = new Schema4({
   small: { type: Buffer, default: void 0 },
   createdAt: { type: Date, default: () => /* @__PURE__ */ new Date() }
 });
-var ImageModel = mongoose4.model("Image", imageSchema);
+var ImageModel = mongoose5.model("Image", imageSchema);
 
 // server/src/services/imageService.ts
 var MAX_IMAGE_BYTES = 3 * 1024 * 1024;
@@ -1331,7 +1349,7 @@ function imageIdFromUrl(url) {
   return match?.[1] ?? null;
 }
 async function deleteImageIfUnreferenced(id) {
-  if (!mongoose5.isValidObjectId(id)) {
+  if (!mongoose6.isValidObjectId(id)) {
     return "missing";
   }
   const referenced = new Set(
@@ -1357,7 +1375,7 @@ async function sweepUnreferencedImages() {
   return result.deletedCount ?? 0;
 }
 async function readImage(id, size = "full") {
-  if (!mongoose5.isValidObjectId(id)) {
+  if (!mongoose6.isValidObjectId(id)) {
     return null;
   }
   const doc = await ImageModel.findById(id).select("contentType bytes data medium small").exec();
@@ -1401,7 +1419,7 @@ function calculateOrderTotals(lines) {
 }
 
 // server/src/models/orderModel.ts
-import mongoose6, { Schema as Schema5 } from "mongoose";
+import mongoose7, { Schema as Schema5 } from "mongoose";
 var orderLineSchema = new Schema5(
   {
     productId: { type: Number, required: true },
@@ -1453,7 +1471,7 @@ var orderSchema = new Schema5(
   },
   { timestamps: true, versionKey: false }
 );
-var OrderModel = mongoose6.model("Order", orderSchema);
+var OrderModel = mongoose7.model("Order", orderSchema);
 var counterSchema = new Schema5(
   {
     _id: { type: String, required: true },
@@ -1461,7 +1479,7 @@ var counterSchema = new Schema5(
   },
   { versionKey: false }
 );
-var CounterModel = mongoose6.model("Counter", counterSchema);
+var CounterModel = mongoose7.model("Counter", counterSchema);
 async function nextOrderNumber() {
   const doc = await CounterModel.findOneAndUpdate(
     { _id: "order" },
@@ -1525,7 +1543,7 @@ var orderRepository = {
     return toRecord2(doc);
   },
   async findById(id) {
-    if (!mongoose6.isValidObjectId(id)) {
+    if (!mongoose7.isValidObjectId(id)) {
       return null;
     }
     const doc = await OrderModel.findById(id).exec();
@@ -1540,7 +1558,7 @@ var orderRepository = {
     return docs.map((doc) => toRecord2(doc));
   },
   async cancelIfOpen(id) {
-    if (!mongoose6.isValidObjectId(id)) {
+    if (!mongoose7.isValidObjectId(id)) {
       return null;
     }
     const doc = await OrderModel.findOneAndUpdate(
@@ -2022,7 +2040,7 @@ function rateLimit(key, limit, windowMs) {
 }
 
 // server/src/models/resetTokenModel.ts
-import mongoose7, { Schema as Schema6 } from "mongoose";
+import mongoose8, { Schema as Schema6 } from "mongoose";
 var resetTokenSchema = new Schema6(
   {
     tokenHash: { type: String, required: true, unique: true, index: true },
@@ -2033,7 +2051,7 @@ var resetTokenSchema = new Schema6(
   { versionKey: false }
 );
 resetTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
-var ResetTokenModel = mongoose7.model(
+var ResetTokenModel = mongoose8.model(
   "PasswordResetToken",
   resetTokenSchema
 );
@@ -2595,6 +2613,18 @@ app.use(
   (req, res, next) => req.path === "/api/admin/uploads" ? jsonUpload(req, res, next) : jsonDefault(req, res, next)
 );
 app.use(loadSession);
+app.get("/api/health", async (_req, res) => {
+  if (!process.env.MONGODB_URI) {
+    res.status(503).json({ ok: false, database: "not-configured" });
+    return;
+  }
+  try {
+    await connectToDatabase();
+    res.json({ ok: true, database: "connected" });
+  } catch {
+    res.status(503).json({ ok: false, database: "unreachable" });
+  }
+});
 app.use("/api/images", imageRoutes_default);
 app.use("/api/products", productRoutes_default);
 app.use("/api/auth", authRoutes_default);
@@ -2615,24 +2645,6 @@ app.use((error, _req, res, _next) => {
 });
 var app_default = app;
 
-// server/src/db/connect.ts
-import mongoose8 from "mongoose";
-function getMongoUri() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    throw new Error(
-      "MONGODB_URI is not set. Copy server/.env.example to .env and point it at your database."
-    );
-  }
-  return uri;
-}
-async function connectToDatabase(uri = getMongoUri()) {
-  if (mongoose8.connection.readyState === 1) {
-    return;
-  }
-  await mongoose8.connect(uri);
-}
-
 // server/src/vercel.ts
 var connection = null;
 function ensureDatabase() {
@@ -2648,13 +2660,15 @@ async function handler(req, res) {
   if (req.url?.startsWith("/api/index")) {
     req.url = req.url.replace("/api/index", "/api");
   }
-  try {
-    await ensureDatabase();
-  } catch {
-    res.statusCode = 500;
-    res.setHeader("content-type", "application/json");
-    res.end(JSON.stringify({ error: "Database unavailable" }));
-    return;
+  if (req.url !== "/api/health") {
+    try {
+      await ensureDatabase();
+    } catch {
+      res.statusCode = 500;
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify({ error: "Database unavailable" }));
+      return;
+    }
   }
   app_default(req, res);
 }

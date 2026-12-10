@@ -34,13 +34,17 @@ export default async function handler(
     req.url = req.url.replace("/api/index", "/api");
   }
 
-  try {
-    await ensureDatabase();
-  } catch {
-    res.statusCode = 500;
-    res.setHeader("content-type", "application/json");
-    res.end(JSON.stringify({ error: "Database unavailable" }));
-    return;
+  // The health check answers whether the database is reachable, so it runs
+  // without the connection gate below.
+  if (req.url !== "/api/health") {
+    try {
+      await ensureDatabase();
+    } catch {
+      res.statusCode = 500;
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify({ error: "Database unavailable" }));
+      return;
+    }
   }
 
   app(req, res);

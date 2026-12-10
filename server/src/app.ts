@@ -7,6 +7,7 @@ import express, { type NextFunction, type Request, type Response } from "express
 import cors from "cors";
 import { buildCorsOptions } from "./config/cors";
 import { HttpError } from "./lib/errors";
+import { connectToDatabase } from "./db/connect";
 import { loadSession } from "./middleware/auth";
 import accountRoutes from "./routes/accountRoutes";
 import adminRoutes from "./routes/adminRoutes";
@@ -31,6 +32,23 @@ app.use((req, res, next) =>
 );
 
 app.use(loadSession);
+
+// A deployment check that says whether the database is reachable, without
+// leaking anything about it. Useful on Vercel, where a missing environment
+// variable otherwise only shows up as a 500 on every data route.
+app.get("/api/health", async (_req: Request, res: Response) => {
+  if (!process.env.MONGODB_URI) {
+    res.status(503).json({ ok: false, database: "not-configured" });
+    return;
+  }
+
+  try {
+    await connectToDatabase();
+    res.json({ ok: true, database: "connected" });
+  } catch {
+    res.status(503).json({ ok: false, database: "unreachable" });
+  }
+});
 
 app.use("/api/images", imageRoutes);
 app.use("/api/products", productRoutes);
