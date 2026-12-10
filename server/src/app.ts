@@ -1,3 +1,8 @@
+/// <reference path="./types/express.d.ts" />
+// The line above keeps the Express Request augmentation in every program that
+// imports this file. Vercel compiles the api/ function with a program rooted at
+// api/index.ts, which never sees server/tsconfig.json's include list, so without
+// this reference req.user is untyped there while typechecking fine locally.
 import express, { type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
 import { buildCorsOptions } from "./config/cors";
